@@ -1046,7 +1046,21 @@
    "module": 2,
    "week": 5,
    "kind": "",
-   "pairs": []
+   "pairs": [
+    {
+     "slot": 1,
+     "start": "11:10",
+     "end": "12:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Калинин",
+     "details": "группа _29 · 02.12",
+     "online": true,
+     "stream": false,
+     "sure": true
+    }
+   ]
   },
   {
    "date": "2026-12-03",

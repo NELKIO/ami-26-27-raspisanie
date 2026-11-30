@@ -365,7 +365,7 @@
      "typeName": "Семинар",
      "name": "Математический анализ",
      "teacher": "Промыслов П.В.",
-     "details": "11.11, 25.11, 09.12",
+     "details": "11.11, 18.11, 02.12, 16.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -577,6 +577,19 @@
      "name": "История России",
      "teacher": "Смагулов",
      "details": "группа _34 · С 11.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "Промыслов П.В.",
+     "details": "11.11, 18.11, 02.12, 16.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -805,19 +818,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Математический анализ",
-     "teacher": "Промыслов П.В.",
-     "details": "11.11, 25.11, 09.12",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1040,6 +1040,19 @@
      "name": "История России",
      "teacher": "Смагулов",
      "details": "группа _34 · С 11.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "Промыслов П.В.",
+     "details": "11.11, 18.11, 02.12, 16.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1281,19 +1294,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Математический анализ",
-     "teacher": "Промыслов П.В.",
-     "details": "11.11, 25.11, 09.12",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1516,6 +1516,19 @@
      "name": "История России",
      "teacher": "Смагулов",
      "details": "группа _34 · С 11.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "Промыслов П.В.",
+     "details": "11.11, 18.11, 02.12, 16.12",
      "online": false,
      "stream": false,
      "sure": true

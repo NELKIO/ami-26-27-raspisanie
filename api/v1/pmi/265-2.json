@@ -213,7 +213,7 @@
      "typeName": "Семинар",
      "name": "Математическая логика и теория множеств",
      "teacher": "Ковалев",
-     "details": "05.11, 19.11 · K417",
+     "details": "05.11, 19.11, 17.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -792,7 +792,7 @@
      "typeName": "Семинар",
      "name": "Математическая логика и теория множеств",
      "teacher": "Ковалев",
-     "details": "05.11, 19.11 · K417",
+     "details": "05.11, 19.11, 17.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1988,6 +1988,19 @@
      "name": "Топология",
      "teacher": "Попеленский",
      "details": "19.11, 03.12, 17.12",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 3,
+     "start": "14:40",
+     "end": "16:00",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математическая логика и теория множеств",
+     "teacher": "Ковалев",
+     "details": "05.11, 19.11, 17.12",
      "online": false,
      "stream": false,
      "sure": true
