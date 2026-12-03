@@ -70,20 +70,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 3,
      "start": "14:40",
      "end": "16:00",
@@ -190,20 +176,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -211,7 +183,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -281,20 +253,6 @@
    "week": 2,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",
@@ -415,20 +373,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -436,7 +380,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -506,20 +450,6 @@
    "week": 3,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",
@@ -653,20 +583,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -674,7 +590,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -757,20 +673,6 @@
    "week": 4,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 4,
      "start": "16:20",
@@ -878,20 +780,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -899,7 +787,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -969,20 +857,6 @@
    "week": 5,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",
@@ -1123,24 +997,11 @@
      "typeName": "Лекция",
      "name": "Алгоритмы и структуры данных",
      "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
+     "details": "С 06.11 · 04.12",
+     "online": true,
+     "stream": false,
      "sure": true,
      "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Линейная алгебра и геометрия",
-     "teacher": "Киктева",
-     "details": "С 06.11",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1228,9 +1089,9 @@
      "typeName": "Лекция",
      "name": "Алгоритмы и структуры данных",
      "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
+     "details": "С 03.11 · 08.12",
+     "online": true,
+     "stream": false,
      "sure": true,
      "url": "https://telemost.360.yandex.ru/j/7946902528"
     },
@@ -1295,6 +1156,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "09.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -1354,20 +1228,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -1375,7 +1235,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1445,20 +1305,6 @@
    "week": 7,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",
@@ -1579,20 +1425,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -1600,7 +1432,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1671,20 +1503,6 @@
    "week": 8,
    "kind": "session",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": false,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",
@@ -1795,20 +1613,6 @@
    "kind": "session",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": false,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -1816,7 +1620,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": false
@@ -1889,20 +1693,6 @@
    "week": 9,
    "kind": "session",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": false,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
     {
      "slot": 3,
      "start": "14:40",

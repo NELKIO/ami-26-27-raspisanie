@@ -353,20 +353,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 5,
-     "start": "18:10",
-     "end": "19:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Математический анализ",
-     "teacher": "Лобода",
-     "details": "11.11",
-     "online": true,
-     "stream": false,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/6126777842"
     }
    ]
   },
@@ -1285,6 +1271,20 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Калинин",
+     "details": "группа _28 · 09.12",
+     "online": true,
+     "stream": false,
+     "sure": true,
+     "url": "https://my.mts-link.ru/j/81976205/29312494710"
     }
    ]
   },

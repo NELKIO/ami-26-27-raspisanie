@@ -83,19 +83,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -241,20 +228,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -345,19 +318,6 @@
    "week": 2,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -471,20 +431,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 5,
-     "start": "18:10",
-     "end": "19:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Основы математического анализа",
-     "teacher": "Лобода",
-     "details": "11.11",
-     "online": true,
-     "stream": false,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/6126777842"
     }
    ]
   },
@@ -542,22 +488,7 @@
    "module": 2,
    "week": 2,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-11-14",
@@ -609,19 +540,6 @@
    "week": 3,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -820,20 +738,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -937,19 +841,6 @@
    "week": 4,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -1122,20 +1013,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -1213,19 +1090,6 @@
    "week": 5,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -1418,9 +1282,9 @@
      "typeName": "Лекция",
      "name": "Алгоритмы и структуры данных",
      "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
+     "details": "С 06.11 · 04.12",
+     "online": true,
+     "stream": false,
      "sure": true,
      "url": "https://telemost.360.yandex.ru/j/7946902528"
     },
@@ -1536,10 +1400,11 @@
      "typeName": "Лекция",
      "name": "Алгоритмы и структуры данных",
      "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
+     "details": "С 03.11 · 08.12",
+     "online": true,
+     "stream": false,
+     "sure": true,
+     "url": "https://telemost.360.yandex.ru/j/7946902528"
     },
     {
      "slot": 2,
@@ -1713,20 +1578,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -1817,19 +1668,6 @@
    "week": 7,
    "kind": "",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": true
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -2028,20 +1866,6 @@
    "kind": "",
    "pairs": [
     {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": true,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",
@@ -2120,19 +1944,6 @@
    "week": 8,
    "kind": "session",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": false
-    },
     {
      "slot": 2,
      "start": "13:00",
@@ -2280,22 +2091,7 @@
    "module": 2,
    "week": 8,
    "kind": "session",
-   "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 06.11",
-     "online": false,
-     "stream": true,
-     "sure": false,
-     "url": "https://telemost.360.yandex.ru/j/7946902528"
-    }
-   ],
+   "pairs": [],
    "note": "Неделя сессии по графику ВШЭ: обычные пары обычно не идут, экзамены смотрите в РУЗ"
   },
   {
@@ -2363,19 +2159,6 @@
    "week": 9,
    "kind": "session",
    "pairs": [
-    {
-     "slot": 1,
-     "start": "11:10",
-     "end": "12:30",
-     "type": "l",
-     "typeName": "Лекция",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Густокашин",
-     "details": "С 03.11",
-     "online": false,
-     "stream": true,
-     "sure": false
-    },
     {
      "slot": 2,
      "start": "13:00",
