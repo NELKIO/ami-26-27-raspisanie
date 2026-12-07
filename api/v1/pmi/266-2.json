@@ -721,21 +721,7 @@
    "module": 2,
    "week": 4,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Дискретная математика",
-     "teacher": "Соколов",
-     "details": "(10) · С 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-11-28",
@@ -958,19 +944,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Дискретная математика",
-     "teacher": "Соколов",
-     "details": "(10) · С 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1039,6 +1012,19 @@
      "name": "Линейная алгебра и геометрия",
      "teacher": "Авдеев",
      "details": "С 02.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 4,
+     "start": "16:20",
+     "end": "17:40",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Дискретная математика",
+     "teacher": "Соколов",
+     "details": "(10) · 07.12, 14.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1209,19 +1195,6 @@
      "online": false,
      "stream": false,
      "sure": true
-    },
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Дискретная математика",
-     "teacher": "Соколов",
-     "details": "(10) · С 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1275,6 +1248,19 @@
      "name": "Линейная алгебра и геометрия",
      "teacher": "Авдеев",
      "details": "С 02.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 4,
+     "start": "16:20",
+     "end": "17:40",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Дискретная математика",
+     "teacher": "Соколов",
+     "details": "(10) · 07.12, 14.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1388,19 +1374,6 @@
      "name": "История России",
      "teacher": "Калинин",
      "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    },
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Дискретная математика",
-     "teacher": "Соколов",
-     "details": "(10) · С 27.11",
      "online": false,
      "stream": false,
      "sure": true
@@ -1574,19 +1547,6 @@
      "name": "История России",
      "teacher": "Калинин",
      "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": false
-    },
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "Дискретная математика",
-     "teacher": "Соколов",
-     "details": "(10) · С 27.11",
      "online": false,
      "stream": false,
      "sure": false
