@@ -1385,6 +1385,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 4,
+     "start": "16:20",
+     "end": "17:40",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Дискретная математика",
+     "teacher": "Бельдиев",
+     "details": "14.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
