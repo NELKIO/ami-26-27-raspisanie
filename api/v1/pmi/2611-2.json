@@ -161,6 +161,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -341,6 +354,19 @@
      "name": "Алгоритмы и структуры данных",
      "teacher": "Урьев",
      "details": "С 06.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -541,6 +567,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -722,6 +761,19 @@
      "name": "Алгоритмы и структуры данных",
      "teacher": "Урьев",
      "details": "С 06.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1160,6 +1212,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -1343,6 +1408,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -1514,6 +1592,19 @@
      "name": "Алгоритмы и структуры данных",
      "teacher": "Урьев",
      "details": "С 06.11",
+     "online": false,
+     "stream": false,
+     "sure": false
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · Отмена 04.12",
      "online": false,
      "stream": false,
      "sure": false
