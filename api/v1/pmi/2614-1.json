@@ -152,6 +152,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -337,6 +350,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -548,6 +574,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -759,6 +798,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -956,6 +1008,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -1208,6 +1273,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -1227,6 +1305,19 @@
      "name": "Алгоритмы и структуры данных",
      "teacher": "Гундарев",
      "details": "С 06.11 · Отмена 27.11",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 3,
+     "start": "14:40",
+     "end": "16:00",
+     "type": "p",
+     "typeName": "Практика",
+     "name": "Алгоритмы и структуры данных",
+     "teacher": "Гундарев",
+     "details": "11.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1406,6 +1497,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
+     "online": false,
+     "stream": false,
+     "sure": false
     }
    ]
   },
@@ -1591,6 +1695,19 @@
      "name": "Линейная алгебра и геометрия",
      "teacher": "Юделевич",
      "details": "С 05.11",
+     "online": false,
+     "stream": false,
+     "sure": false
+    },
+    {
+     "slot": 5,
+     "start": "18:10",
+     "end": "19:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Математический анализ",
+     "teacher": "17.12",
+     "details": "",
      "online": false,
      "stream": false,
      "sure": false
