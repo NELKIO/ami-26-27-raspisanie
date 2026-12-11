@@ -1460,6 +1460,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 6,
+     "start": "19:40",
+     "end": "21:00",
+     "type": "p",
+     "typeName": "Практика",
+     "name": "Алгоритмы и структуры данных",
+     "teacher": "Гревцев",
+     "details": "17.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
