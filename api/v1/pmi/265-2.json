@@ -1886,7 +1886,21 @@
    "module": 2,
    "week": 7,
    "kind": "",
-   "pairs": []
+   "pairs": [
+    {
+     "slot": 1,
+     "start": "11:10",
+     "end": "12:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Шишаев",
+     "details": "группа _27 · 19.12",
+     "online": true,
+     "stream": false,
+     "sure": true
+    }
+   ]
   },
   {
    "date": "2026-12-21",

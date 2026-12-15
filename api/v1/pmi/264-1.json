@@ -1393,6 +1393,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 3,
+     "start": "14:40",
+     "end": "16:00",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Шишаев",
+     "details": "группа _26 · 18.12",
+     "online": true,
+     "stream": false,
+     "sure": true
     }
    ]
   },

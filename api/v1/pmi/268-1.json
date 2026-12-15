@@ -1035,22 +1035,7 @@
    "module": 2,
    "week": 5,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 3,
-     "start": "14:40",
-     "end": "16:00",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _31 · 05.12",
-     "online": true,
-     "stream": false,
-     "sure": true,
-     "url": "https://my.mts-link.ru/j/81976205/29312379307"
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-12-07",

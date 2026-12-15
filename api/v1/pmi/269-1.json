@@ -1445,6 +1445,19 @@
    "kind": "",
    "pairs": [
     {
+     "slot": 0,
+     "start": "9:30",
+     "end": "10:50",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Шишаев",
+     "details": "группа _32 · 18.12",
+     "online": true,
+     "stream": false,
+     "sure": true
+    },
+    {
      "slot": 2,
      "start": "13:00",
      "end": "14:20",

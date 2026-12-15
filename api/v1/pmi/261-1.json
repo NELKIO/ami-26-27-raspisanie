@@ -1573,7 +1573,22 @@
    "module": 2,
    "week": 7,
    "kind": "",
-   "pairs": []
+   "pairs": [
+    {
+     "slot": 1,
+     "start": "11:10",
+     "end": "12:30",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Крестьянников",
+     "details": "группа _24 · 19.12",
+     "online": true,
+     "stream": false,
+     "sure": true,
+     "url": "https://hse.mts-link.ru/j/95936031/1979344017"
+    }
+   ]
   },
   {
    "date": "2026-12-21",
