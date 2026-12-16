@@ -770,19 +770,6 @@
      "sure": true
     },
     {
-     "slot": 5,
-     "start": "18:10",
-     "end": "19:30",
-     "type": "p",
-     "typeName": "Практика",
-     "name": "Алгоритмы и структуры данных",
-     "teacher": "Петров",
-     "details": "26.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    },
-    {
      "slot": 6,
      "start": "19:40",
      "end": "21:00",
