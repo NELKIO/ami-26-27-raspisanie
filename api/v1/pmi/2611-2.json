@@ -170,7 +170,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": true
@@ -366,7 +366,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": true
@@ -576,7 +576,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": true
@@ -773,7 +773,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": true
@@ -988,6 +988,19 @@
      "stream": false,
      "sure": true,
      "url": "https://telemost.360.yandex.ru/j/7946902528"
+    },
+    {
+     "slot": 2,
+     "start": "13:00",
+     "end": "14:20",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
@@ -1221,7 +1234,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": true
@@ -1417,7 +1430,20 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
+     "online": false,
+     "stream": false,
+     "sure": true
+    },
+    {
+     "slot": 3,
+     "start": "14:40",
+     "end": "16:00",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "Линейная алгебра и геометрия",
+     "teacher": "Киктева",
+     "details": "18.12",
      "online": false,
      "stream": false,
      "sure": true
@@ -1604,7 +1630,7 @@
      "typeName": "Семинар",
      "name": "Линейная алгебра и геометрия",
      "teacher": "Киктева",
-     "details": "С 06.11 · Отмена 04.12",
+     "details": "С 06.11 · 18.12 перенос на 14:40",
      "online": false,
      "stream": false,
      "sure": false

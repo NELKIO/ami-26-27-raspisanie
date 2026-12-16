@@ -1555,6 +1555,19 @@
      "online": false,
      "stream": false,
      "sure": true
+    },
+    {
+     "slot": 4,
+     "start": "16:20",
+     "end": "17:40",
+     "type": "s",
+     "typeName": "Семинар",
+     "name": "История России",
+     "teacher": "Капустин",
+     "details": "группа _37 · 19.12",
+     "online": false,
+     "stream": false,
+     "sure": true
     }
    ]
   },
