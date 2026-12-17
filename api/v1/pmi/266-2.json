@@ -342,21 +342,7 @@
    "module": 2,
    "week": 2,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-11-14",
@@ -512,21 +498,7 @@
    "module": 2,
    "week": 3,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-11-21",
@@ -931,19 +903,6 @@
      "stream": false,
      "sure": true,
      "url": "https://telemost.360.yandex.ru/j/7946902528"
-    },
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
     }
    ]
   },
@@ -1167,21 +1126,7 @@
    "module": 2,
    "week": 6,
    "kind": "",
-   "pairs": [
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": true
-    }
-   ]
+   "pairs": []
   },
   {
    "date": "2026-12-12",
@@ -1358,8 +1303,8 @@
      "typeName": "Семинар",
      "name": "История России",
      "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
+     "details": "группа _29 · 18.12",
+     "online": true,
      "stream": false,
      "sure": true
     }
@@ -1522,21 +1467,7 @@
    "module": 2,
    "week": 8,
    "kind": "session",
-   "pairs": [
-    {
-     "slot": 2,
-     "start": "13:00",
-     "end": "14:20",
-     "type": "s",
-     "typeName": "Семинар",
-     "name": "История России",
-     "teacher": "Калинин",
-     "details": "группа _29 · С 13.11 · Отмена 27.11",
-     "online": false,
-     "stream": false,
-     "sure": false
-    }
-   ],
+   "pairs": [],
    "note": "Неделя сессии по графику ВШЭ: обычные пары обычно не идут, экзамены смотрите в РУЗ"
   },
   {
