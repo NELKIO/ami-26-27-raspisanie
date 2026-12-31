@@ -1680,9 +1680,16 @@ function shown(list, ri, di, when){
   });
 }
 
-var NOTE_ICON = {holiday:"🎉", "break":"🏖", session:"📝", carry:"⚠️", missing:"⚠️"};
+var NOTE_ICON = {holiday:"🎉", session:"📝", carry:"⚠️", missing:"⚠️"};
+function breakIcon(text){
+  var shape = text.indexOf("Зимние каникулы") >= 0
+    ? '<path d="M12 2v20M9 5l3 3 3-3M9 19l3-3 3 3M3.34 7l17.32 10M4.44 11.6l4.1-1.6-.6-4.4M16.06 18.4l-.6-4.4 4.1-1.6M3.34 17L20.66 7M4.44 12.4l4.1 1.6-.6 4.4M16.06 5.6l-.6 4.4 4.1 1.6"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
+  return '<svg aria-hidden="true" width="15" height="15" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + shape + '</svg>';
+}
 function noteHTML(kind, text){
-  return kind ? '<div class="daynote ' + kind + '">' + (NOTE_ICON[kind] || "") + ' ' + esc(text) + '</div>' : '';
+  var icon = kind === "break" ? breakIcon(text) : NOTE_ICON[kind];
+  return kind ? '<div class="daynote ' + kind + '">' + (icon || "") + ' ' + esc(text) + '</div>' : '';
 }
 function freeText(info, hidden){
   if (info.kind === "holiday") return "Праздник — пар нет, отдыхаем.";
