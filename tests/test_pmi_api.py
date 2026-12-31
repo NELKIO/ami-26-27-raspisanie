@@ -4,7 +4,12 @@ Run: python3 -I tests/test_pmi_api.py
 Сеть закрыта, страница работает на встроенном снимке; дата зафиксирована на 16.11.2026.
 """
 import functools
+import io
+import json
+import runpy
+import tempfile
 import threading
+import zipfile
 import unittest
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -63,6 +68,64 @@ class PmiApiTests(unittest.TestCase):
         self.assertEqual(len(idx["groups"]), 30)
         self.assertEqual(idx["times"][0], ["9:30", "10:50"])
         self.assertEqual(idx["range"]["from"], "2026-11-01")
+
+    def test_winter_break_and_publication(self):
+        page = self.browser.new_page(timezone_id="Europe/Moscow")
+        self.addCleanup(page.close)
+        page.clock.install(time=datetime(2026, 12, 30, 21, 5, tzinfo=timezone.utc))
+        page.route("https://**/*", lambda route: route.abort())
+        names = [g["id"] for g in self.data["index"]["groups"]]
+        header = ''.join(f'<td>{g}</td>' for g in names)
+
+        def sheet(name):
+            return (f'<table><tr><th></th><td></td><td></td>{header}</tr>'
+                    f'<tr><th></th><td>ПН</td><td>9.30-10.50</td><td colspan="30">[Л] {name}</td></tr></table>')
+
+        sheets = {'1 курс ПМИ 2 модуль.html': sheet('Старое')}
+
+        def book(route):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+                for name, html in sheets.items():
+                    z.writestr(name, html)
+            route.fulfill(body=buf.getvalue(), content_type='application/zip')
+
+        page.route('https://docs.google.com/**', book)
+        page.goto(f"http://127.0.0.1:{self.server.server_port}/")
+        page.wait_for_function("RaspisAPI.state() !== 'loading'")
+        self.assertEqual(page.evaluate('SOURCE.state'), 'waiting')
+        self.assertIn('Зимние каникулы', page.inner_text('#panel'))
+        data = page.evaluate('RaspisAPI.build()')
+        days = {d['date']: d for d in data['groups']['2611-1']['days']}
+        self.assertEqual(days['2027-01-08']['kind'], 'break')
+        self.assertEqual(days['2027-01-09']['week'], 1)
+        self.assertEqual(days['2027-01-11']['kind'], 'missing')
+        self.assertFalse(any(d['pairs'] for d in days.values()))
+        check = runpy.run_path(str(ROOT / 'tools/build_api.py'))['check']
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            check(data, 3, out)
+            with self.assertRaises(SystemExit):
+                check(data, None, out)  # пустая живая сетка — ошибка
+            (out / '2611-1.json').write_text(json.dumps({'days': [{'date':'2027-01-11', 'pairs':[{}]}]}))
+            with self.assertRaises(SystemExit):
+                check(data, 3, out)  # нельзя затереть уже опубликованный январь
+
+        def refresh():
+            page.click('#refresh')
+            page.wait_for_function("RaspisAPI.state() !== 'loading'")
+            return page.evaluate('SOURCE.state')
+
+        third = '1 курс ПМИ 3 модуль 26 27.html'
+        sheets[third] = '<table></table>'
+        self.assertEqual(refresh(), 'snapshot')  # вкладка есть, но сломана
+        sheets[third] = sheet('Новое')
+        self.assertEqual(refresh(), 'live')
+        self.assertEqual(page.evaluate('''RaspisAPI.build().groups['2611-1'].days
+            .find(d => d.date === '2027-01-11').pairs.map(p => p.name)'''), ['Новое'])
+        del sheets[third]
+        self.assertEqual(refresh(), 'cache')
+        self.assertEqual(page.evaluate('Object.keys(MODS)'), ['3'])
 
     def test_regular_day(self):
         d = self.day("2611-1", "2026-11-16")

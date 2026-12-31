@@ -184,8 +184,32 @@ class MathBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.evaluate('[SOURCE.state, COURSE_SOURCE.state]'), ['cache', 'cache'])
         self.assertEqual(self.page.evaluate('Object.keys(MODS)'), ['2'])
 
+    def test_winter_break_and_first_week(self):
+        self.page.clock.set_fixed_time(datetime(2027, 1, 9, 12, tzinfo=timezone.utc))
+        self.page.evaluate('''localStorage.setItem('raspis_math_prefs_v1', JSON.stringify({
+          v:1, courses:['rs:1122252'], onlyReal:false
+        }))''')
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('1бак.html', '''<table><tr><th></th><td>Расписание занятий на 2 модуль</td></tr>
+              <tr><th></th><td></td><td></td><td></td><td>БМТМТ261</td><td>БМТМТ262</td><td>БСБВЦ262</td></tr>
+              <tr><th></th><td>суббота</td><td>1</td><td>10:00-11:20</td>
+              <td colspan="3">Л: Алгебра (Кириченко В.А.) 110</td></tr></table>''')
+        self.page.route('https://docs.google.com/**', lambda route: route.fulfill(
+            body=buf.getvalue(), content_type='application/zip'))
+        self.page.reload()
+        self.page.wait_for_function("SOURCE.state !== 'loading'")
+        self.assertEqual(self.page.evaluate('SOURCE.state'), 'waiting')
+        self.assertIn('1 нед. · нечёт', self.page.inner_text('#panel'))
+        self.assertIn('нет данных', self.page.inner_text('#panel'))
+        self.assertNotIn('пар нет', self.page.inner_text('#panel'))
+        self.assertEqual(self.page.evaluate('currentSchedule()'), [])
+        self.assertEqual(self.page.evaluate('selectedCourses'), ['rs:1122252'])
+        self.assertEqual(self.page.evaluate("weekParity(isoDate('2027-01-18'))"), 'even')
+
     def test_live_request_uses_new_workbook_and_merged_cells(self):
         html = '''<table><tr><th id="883693860R0"></th><td colspan="7">Расписание занятий на 2 модуль</td></tr>
+          <tr><th></th><td colspan="7">БСБВЦ261</td></tr>
           <tr><th></th><td></td><td></td><td></td><td>БМТМТ261</td><td colspan="2">БМТМТ262</td><td>БСБВЦ262</td></tr>
           <tr><th></th><td rowspan="2">понедельник</td><td rowspan="2">1</td><td rowspan="2">10:00-11:20</td>
             <td colspan="4">нечет нед Л: Алгебра (Кириченко В.А.) 110</td></tr>

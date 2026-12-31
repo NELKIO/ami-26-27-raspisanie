@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Расписание 2611-1 · 1 семестр 26/27</title>
+<title>Расписание 2611-1 · ПМИ 26/27</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -981,7 +981,8 @@ var engDay = 0, engMod = 1;
    ВТ это 01.09, ЧТ это 03.09, а ПН уже 07.09 (понедельник этой недели прошёл). */
 var TODAY  = startOfDay(new Date());
 var LIVE_FROM = Math.max(FIRST_MODULE, (moduleOf(TODAY) || nearModule(TODAY)).n);
-var START = isoDate(MODULES[LIVE_FROM - 1].from);        // раньше этой даты сайт не показывает
+// В межсеместровые каникулы отсчёт начинается с каникул, а не с первой пары января.
+var START = isoDate(LIVE_FROM === 3 ? BREAKS[0][0] : MODULES[LIVE_FROM - 1].from);
 function homeDate(){ return TODAY < START ? START : TODAY; }
 var anchor = homeDate();
 if (anchor !== TODAY) curDay = dowIndex(anchor) > 5 ? 0 : dowIndex(anchor);
@@ -1014,7 +1015,7 @@ function weekNo(d, m){
   var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dowIndex(d));
   var n = Math.round((mon - isoDate(m.week1)) / (7 * 864e5)) + 1;
   (m.skip || []).forEach(function(w){ if (mon > isoDate(w)) n--; });
-  return n;
+  return Math.max(1, n); // 9–17 января — одна первая неделя, включая субботу до week1
 }
 /* Что за день по календарю и откуда брать для него пары.
    kind: holiday / break — пар нет; session — неделя сессии; carry — вкладки модуля ещё нет,
@@ -1201,12 +1202,17 @@ function modulesFromZip(buf){
     return zipRead(z, c.e).then(function(t){
       var g = t.match(/id="(\d+)R\d+"/);
       c.gid = g ? g[1] : null; c.html = t; return c;
-    }, function(){ return null; });
+    });
   })).then(function(list){
     var mods = {}, errs = [];
+    // На стыке семестров проверяем предыдущий лист только ради списка групп.
+    var waiting = SEMESTER[LIVE_FROM - 1] !== SEMESTER[LIVE_FROM] &&
+      !list.some(function(c){ return c.n >= LIVE_FROM; });
+    function has(n){ return list.some(function(c){ return c.n === n; }); }
     MODULES.forEach(function(m){
-      var mine = list.filter(function(c){ return c && c.n === m.n; });
-      if (!mine.length || !keepMod(m.n, function(k){ return list.some(function(c){ return c && c.n === k; }); })) return;
+      if (waiting ? m.n !== LIVE_FROM - 1 : !keepMod(m.n, has)) return;
+      var mine = list.filter(function(c){ return c.n === m.n; });
+      if (!mine.length) return;
       var pick = mine.filter(function(c){ return m.gid && c.gid === m.gid; })[0];
       if (!pick){
         mine.forEach(function(c){ c.score = datesInside(c.html, m); });
@@ -1217,6 +1223,7 @@ function modulesFromZip(buf){
       catch (e){ errs.push(m.n + " модуль: " + e.message); }
     });
     if (!Object.keys(mods).length) throw new Error(errs[0] || "вкладки модулей не разобрались");
+    if (waiting) return {mods:{}, roster:mods[LIVE_FROM - 1]};
     return {mods: mods};
   });
 }
@@ -1571,7 +1578,7 @@ function renderDay(list){
   });
   var tail = hidden ? ' · скрыто ' + hidden : '';
   var head = '<div class="dayhead">' + DAYS[di][1] + '<span>' + fmtDM(when) + modTag(when);
-  if (last < 0) return head + ' · пар нет' + tail + '</span></div>' + noteHTML(info.kind, info.text) +
+  if (last < 0) return head + (info.kind === 'missing' ? ' · нет данных' : ' · пар нет') + tail + '</span></div>' + noteHTML(info.kind, info.text) +
     '<div class="free">' + freeText(info, hidden) + '</div>';
 
   for (var ri = 0; ri <= last; ri++){
@@ -1627,6 +1634,8 @@ function renderStatus(){
   var box = document.getElementById("status"), txt = document.getElementById("statusText");
   box.className = "status " + (SOURCE.state === "live" ? "live" : SOURCE.state === "loading" ? "load" : "stale");
   if (SOURCE.state === "loading") txt.textContent = "Тяну расписание из таблицы…";
+  else if (SOURCE.state === "waiting") txt.textContent = "Таблица проверена · " + SOURCE.when +
+    " · расписания " + LIVE_FROM + " модуля пока нет";
   else if (SOURCE.state === "live") txt.textContent = "Актуально из таблицы · " + SOURCE.when + " · вкладки: " +
     Object.keys(MODS).sort().join(" и ") + " модуль";
   else if (SOURCE.state === "cache") txt.textContent = "Из сохранённой копии · " + SOURCE.when + " · обновить не удалось";
@@ -1635,7 +1644,7 @@ function renderStatus(){
 }
 
 function renderNotes(){
-  var live = SOURCE.state === "live" || SOURCE.state === "cache";
+  var live = SOURCE.state === "live" || SOURCE.state === "waiting" || SOURCE.state === "cache";
   var howto = LOCAL_FILE
     ? 'Страница открыта как файл, и у неё Origin = null — такому источнику Google не отдаёт данные ' +
       'ни по одному адресу. Откройте версию на GitHub Pages либо запустите в папке с файлом ' +
@@ -1651,7 +1660,7 @@ function renderNotes(){
             : "Показана встроенная копия от " + SNAPSHOT_DATE + ".") +
     '</p></div>' +
     '<div class="note"><h2>Модули и праздники</h2><p>' + cal + '. Каждая дата берёт пары из вкладки своего модуля. ' +
-      'В праздники (04.11) и на каникулах пар нет. По графику учебного процесса ВШЭ.</p></div>' +
+      'В праздники и на каникулах пар нет. По графику учебного процесса ВШЭ.</p></div>' +
     '<div class="note"><h2>Даты и цвет</h2><p>День недели показывает ближайшую дату не раньше «отсчёта»: ' +
       'если сегодня вторник, то ПН — уже следующий. <span class="d-yes">Зелёным</span> — пара в этот день идёт, ' +
       '<span class="d-no">красным</span> — нет. Пометки без дат остаются серыми: по ним судить не о чем.</p></div>' +
@@ -1808,7 +1817,7 @@ function applyData(p){
   Object.keys(p.mods).forEach(function(n){ if (keepMod(+n, function(k){ return !!p.mods[k]; })) MODS[n] = p.mods[n]; });
   /* подписи и порядок подгрупп — из текущего модуля, иначе из самого свежего */
   var now = moduleOf(TODAY), keys = Object.keys(MODS).map(Number).sort(function(a, b){ return a - b; });
-  var base = MODS[now && MODS[now.n] ? now.n : keys[keys.length - 1]];
+  var base = MODS[now && MODS[now.n] ? now.n : keys[keys.length - 1]] || p.roster;
   if (base && base.groups && base.order && base.order.length){
     GROUPS = base.groups;
     GROUP_ORDER = base.order;
@@ -1821,9 +1830,10 @@ function update(){
   SOURCE = {state:"loading"};
   renderStatus();
   loadLive().then(function(data){
+    if (data.roster && MODS[LIVE_FROM]) throw new Error("из книги исчез лист текущего модуля");
     applyData(data);
-    cacheSave(data);
-    SOURCE = {state:"live", when: stamp(Date.now())};
+    if (!data.roster) cacheSave(data);
+    SOURCE = {state:data.roster ? "waiting" : "live", when: stamp(Date.now())};
     render();
   }).catch(function(err){
     var c = cacheLoad();

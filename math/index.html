@@ -706,7 +706,8 @@ var courseSearch = "", coursesOnlySelected = false;
    ВТ это 01.09, ЧТ это 03.09, а ПН уже 07.09 (понедельник этой недели прошёл). */
 var TODAY  = startOfDay(new Date());
 var LIVE_FROM = Math.max(FIRST_MODULE, (moduleOf(TODAY) || nearModule(TODAY)).n);
-var START = isoDate(MODULES[LIVE_FROM - 1].from);        // раньше этой даты сайт не показывает
+// В межсеместровые каникулы отсчёт начинается с каникул, а не с первой пары января.
+var START = isoDate(LIVE_FROM === 3 ? BREAKS[0][0] : MODULES[LIVE_FROM - 1].from);
 function homeDate(){ return TODAY < START ? START : TODAY; }
 var anchor = homeDate();
 if (anchor !== TODAY) curDay = dowIndex(anchor) > 5 ? 0 : dowIndex(anchor);
@@ -744,7 +745,7 @@ function weekNo(d, m){
   var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dowIndex(d));
   var n = Math.round((mon - isoDate(m.week1)) / (7 * 864e5)) + 1;
   (m.skip || []).forEach(function(w){ if (mon > isoDate(w)) n--; });
-  return n;
+  return Math.max(1, n); // 9–17 января — одна первая неделя, включая субботу до week1
 }
 /* Чётность недели по графику ВШЭ: номер недели внутри модуля, нечётный — "odd". */
 function weekParity(when){
@@ -967,12 +968,17 @@ function modulesFromZip(buf){
       var g = t.match(/id="(\d+)R\d+"/), text = t.replace(/<[^>]+>/g, " ");
       var mt = text.match(/на\s+(\d)\s*модул/i) || e.name.split("/").pop().match(/(\d)\s*мод/i);
       return {gid: g ? g[1] : null, html: t, n: mt ? +mt[1] : 1};
-    }, function(){ return null; });
+    });
   })).then(function(list){
     var mods = {}, errs = [];
+    // На стыке семестров проверяем предыдущий лист только ради списка групп.
+    var waiting = SEMESTER[LIVE_FROM - 1] !== SEMESTER[LIVE_FROM] &&
+      !list.some(function(c){ return c.n >= LIVE_FROM; });
+    function has(n){ return list.some(function(c){ return c.n === n; }); }
     MODULES.forEach(function(m){
-      var mine = list.filter(function(c){ return c && c.n === m.n; });
-      if (!mine.length || !keepMod(m.n, function(k){ return list.some(function(c){ return c && c.n === k; }); })) return;
+      if (waiting ? m.n !== LIVE_FROM - 1 : !keepMod(m.n, has)) return;
+      var mine = list.filter(function(c){ return c.n === m.n; });
+      if (!mine.length) return;
       var pick = mine.filter(function(c){ return m.gid && c.gid === m.gid; })[0];
       if (!pick){
         mine.forEach(function(c, i){ c.score = datesInside(c.html, m) * 100 + i; });   // при равенстве — вкладка правее
@@ -983,6 +989,7 @@ function modulesFromZip(buf){
       catch (e){ errs.push(m.n + " модуль: " + e.message); }
     });
     if (!Object.keys(mods).length) throw new Error(errs[0] || "вкладки 1 бака не разобрались");
+    if (waiting) return {mods:{}, roster:mods[LIVE_FROM - 1]};
     return {mods: mods};
   });
 }
@@ -1202,17 +1209,18 @@ function parseCard(raw, hrefs){
 var GRPRE = /^Б[А-Я]{3,7}\d{3}$/;
 
 function parseGrid(grid){
-  var headRow = -1, cols = [], seenName = {};
+  var headRow = -1, cols = [];
   for (var r = 0; r < grid.length && headRow < 0; r++){
     if (!grid[r]) continue;
     var hits = [];
     for (var c = 0; c < grid[r].length; c++){
       var v = cellAt(grid, r, c);
-      if (v && GRPRE.test(v.text)) hits.push([v.text, c]);
+      // Объединённая надпись «БСБВЦ261» над таблицей — одна группа, не строка заголовков.
+      if (v && GRPRE.test(v.text) && !hits.some(function(h){ return h[0] === v.text; })) hits.push([v.text, c]);
     }
     if (hits.length >= 3){
       headRow = r;
-      hits.forEach(function(h){ if (!seenName[h[0]]){ seenName[h[0]] = 1; cols.push(h); } });
+      cols = hits;
     }
   }
   if (headRow < 0) throw new Error("нет строки с группами");
@@ -1503,7 +1511,9 @@ function courseSelected(id){ return selectedCourses.indexOf(id) >= 0; }
 function courseCancelled(course){ return course.sessions.every(function(s){ return s.card.cancelled; }); }
 function renderCourseSummary(){
   document.getElementById("courseCount").textContent = selectedCourses.length;
-  document.getElementById("courseSummary").textContent = selectedCourses.length
+  document.getElementById("courseSummary").textContent = fmtISO(anchor) > COURSE_DATA.until
+    ? "Каталог за прошлый семестр. Выбор сохранён, эти занятия в расписание не добавляются."
+    : selectedCourses.length
     ? "Выбрано: " + selectedCourses.length + ". Добавлены к парам группы. Выбор запоминается в этом браузере."
     : "Все дополнительные курсы выключены. Выберите то, на что ходите.";
   var missing = selectedCourses.filter(function(id){ return !COURSE_DATA.courses.some(function(c){ return c.id === id; }); });
@@ -1583,7 +1593,8 @@ function currentSchedule(){
   COURSE_DATA.courses.forEach(function(course){
     if (!courseSelected(course.id)) return;
     course.sessions.forEach(function(s){
-      if (s.card.cancelled) return;
+      var date = fmtISO(dateFor(s.day));
+      if (s.card.cancelled || date < s.card.termFrom || date > s.card.termUntil) return;
       var c = Object.assign({}, s.card);
       entries.push({day:s.day, time:s.time, card:c});
     });
@@ -1688,7 +1699,7 @@ function renderDay(list){
   });
   var tail = hidden ? ' · скрыто ' + hidden : '';
   var head = '<div class="dayhead">' + DAYS[di][1] + '<span>' + fmtDM(when) + modTag(when);
-  if (last < 0) return head + ' · пар нет' + tail + '</span></div>' + noteHTML(info.kind, info.text) +
+  if (last < 0) return head + (info.kind === 'missing' ? ' · нет данных' : ' · пар нет') + tail + '</span></div>' + noteHTML(info.kind, info.text) +
     '<div class="free">' + freeText(info, hidden) + '</div>';
 
   for (var ri = 0; ri <= last; ri++){
@@ -1779,6 +1790,8 @@ function renderStatus(){
   var box = document.getElementById("status"), txt = document.getElementById("statusText");
   box.className = "status " + (SOURCE.state === "live" ? "live" : SOURCE.state === "loading" ? "load" : "stale");
   if (SOURCE.state === "loading") txt.textContent = "Тяну расписание из таблицы…";
+  else if (SOURCE.state === "waiting") txt.textContent = "Таблица проверена · " + SOURCE.when +
+    " · расписания " + LIVE_FROM + " модуля пока нет";
   else if (SOURCE.state === "live") txt.textContent = "Актуально из таблицы · " + SOURCE.when + " · вкладки: " +
     Object.keys(MODS).sort().join(" и ") + " модуль";
   else if (SOURCE.state === "cache") txt.textContent = "Из сохранённой копии · " + SOURCE.when + " · обновить не удалось";
@@ -1787,7 +1800,7 @@ function renderStatus(){
 }
 
 function renderNotes(){
-  var live = SOURCE.state === "live" || SOURCE.state === "cache";
+  var live = SOURCE.state === "live" || SOURCE.state === "waiting" || SOURCE.state === "cache";
   var howto = LOCAL_FILE
     ? 'Страница открыта как файл, и у неё Origin = null — такому источнику Google не отдаёт данные ' +
       'ни по одному адресу. Откройте версию на GitHub Pages либо запустите в папке с файлом ' +
@@ -1798,8 +1811,8 @@ function renderNotes(){
       (live ? "Страница разбирает HTML-выгрузку вкладок 1 бака: модуль каждой вкладки берётся из её заголовка, объединённые ячейки разворачиваются, поэтому потоковые лекции попадают во все группы. Предмет, преподаватель, аудитория, ссылки и чётность — из таблицы как есть."
             : "Показана встроенная копия от " + SNAPSHOT_DATE + ".") +
     '</p></div>' +
-    '<div class="note"><h2>Модули и чётность</h2><p>2 модуль — 01.11–30.12 (с 21.12 сессия), 04.11 — выходной. ' +
-      'По графику ВШЭ недели в каждом модуле считаются заново: 1-я, 3-я… — нечётные. Поэтому неделя с 02.11 снова нечётная. ' +
+    '<div class="note"><h2>Модули и чётность</h2><p>По графику ВШЭ недели в каждом модуле считаются заново: 1-я, 3-я… — нечётные. ' +
+      'Например, 9–17 января — первая неделя 3 модуля. ' +
       'У пары с пометкой <i class="parkey">чёт</i>/<i class="parkey">нечёт</i> метка <span class="d-yes">зелёная</span>, если на дате дня она идёт, ' +
       '<span class="d-no">красная</span> и карточка приглушена — если нет.</p></div>' +
     '<div class="note"><h2>Английский</h2><p>Стоит в сетке текущего модуля с уровнем (базовый / основной / продвинутый), преподавателем и аудиторией. ' +
@@ -1839,7 +1852,7 @@ function applyData(p){
   Object.keys(p.mods).forEach(function(n){ if (keepMod(+n, function(k){ return !!p.mods[k]; })) MODS[n] = p.mods[n]; });
   /* подписи, порядок групп и сетка времени — из текущего модуля, иначе из самого свежего */
   var now = moduleOf(TODAY), keys = Object.keys(MODS).map(Number).sort(function(a, b){ return a - b; });
-  var base = MODS[now && modSrc(now.n) ? modSrc(now.n) : keys[keys.length - 1]];
+  var base = MODS[now && modSrc(now.n) ? modSrc(now.n) : keys[keys.length - 1]] || p.roster;
   if (base && base.times && base.times.length) TIMES = base.times;
   if (base && base.groups && base.order && base.order.length){
     GROUPS = base.groups;
@@ -1856,9 +1869,10 @@ function update(){
   renderStatus();
   renderCourseSummary();
   loadLive().then(function(data){
+    if (data.roster && MODS[LIVE_FROM]) throw new Error("из книги исчез лист текущего модуля");
     applyData(data);
-    cacheSave(data);
-    SOURCE = {state:"live", when: stamp(Date.now())};
+    if (!data.roster) cacheSave(data);
+    SOURCE = {state:data.roster ? "waiting" : "live", when: stamp(Date.now())};
     render();
   }).catch(function(err){
     var c = cacheLoad();
